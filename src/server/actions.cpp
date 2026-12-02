@@ -833,6 +833,19 @@ namespace umbriel {
       return true;
     }
 
+    // Focusing the window clears urgency, as for client-requested activation.
+    template <bool Urgent>
+    bool actionWindowSetUrgent(Server& server, const Keybind& bind, std::string* error) {
+      const auto target = clientTarget(server, windowIdArg(bind));
+      if (!target.has_value()) {
+        return reject(error, target.error());
+      }
+      if (View* view = *target) {
+        view->setUrgent(Urgent);
+      }
+      return true;
+    }
+
     bool actionWindowKill(Server& server, const Keybind& bind, std::string* error) {
       const auto target = clientTarget(server, windowIdArg(bind));
       if (!target.has_value()) {
@@ -2254,6 +2267,8 @@ namespace umbriel {
         &actionSpawn,
         &actionWindowClose,
         &actionWindowKill,
+        &actionWindowSetUrgent<true>,
+        &actionWindowSetUrgent<false>,
         &actionWindowMinimize,
         &actionWindowRestoreMinimized,
         &actionWorkspaceToggleShowDesktop,

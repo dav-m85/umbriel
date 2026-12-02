@@ -463,6 +463,8 @@ namespace {
       return Group::MoveSize;
     case A::WindowClose:
     case A::WindowKill:
+    case A::WindowSetUrgent:
+    case A::WindowUnsetUrgent:
     case A::WindowMinimize:
     case A::WindowRestoreMinimized:
     case A::ToggleFloating:

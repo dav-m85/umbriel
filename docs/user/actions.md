@@ -175,11 +175,13 @@ Sizing rules per layout live in [Window sizing and states](window-states.md#exte
 | `window-kill [<window-id>]`            | Forcefully close the focused or given window's client      |
 | `window-minimize [<window-id>]`        | Minimize the focused floating window, or the given window  |
 | `window-restore-minimized`             | Restore the latest minimized window on this workspace      |
+| `window-set-urgent [<window-id>]`      | Mark the focused window, or the given window, as urgent    |
 | `window-toggle-floating [<window-id>]` | Float or tile the focused window, or the given window      |
 | `window-toggle-fullscreen`             | Toggle fullscreen or exit a window covering the focus      |
 | `window-toggle-maximize`               | Toggle full width for the focused column                   |
 | `window-toggle-maximize-to-edges`      | Toggle maximize without gaps, struts, or borders           |
 | `window-toggle-pinned`                 | Pin the focused window above other windows                 |
+| `window-unset-urgent [<window-id>]`    | Clear urgency on the focused window, or the given window   |
 
 Which windows minimize and how they come back is described in [Minimize](window-states.md#minimize).
 

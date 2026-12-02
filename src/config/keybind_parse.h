@@ -34,6 +34,8 @@ namespace umbriel {
     Spawn,
     WindowClose,
     WindowKill,
+    WindowSetUrgent,
+    WindowUnsetUrgent,
     WindowMinimize,
     WindowRestoreMinimized,
     WorkspaceToggleShowDesktop,
